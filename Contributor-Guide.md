@@ -10,6 +10,8 @@ yarn’s dependency resolution algorithm often results in multiple versions of t
 $ yarn deduplicate
 ```
 
+Popcode’s CI includes a check for duplicate dependencies, and will fail if `yarn deduplicate` needs to be run.
+
 ### Avoiding unnecessary version changes in `yarn.lock`
 
 If your pull request adds, updates, or removes package dependencies, it’s important that the changes to the `yarn.lock` file reflect the differences in `package.json`, and nothing more. Particularly in the case of a merge conflict with `master`, yarn will sometimes inadvertently upgrade unrelated package dependencies when auto-resolving the conflict.
