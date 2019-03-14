@@ -1,1 +1,1 @@
-Welcome to the popcode wiki!
+# [Looking for this?](https://github.com/popcodeorg/popcode/wiki/Contributor-Guide)
