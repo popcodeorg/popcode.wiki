@@ -4,7 +4,7 @@ This document collects various tips, conventions, and procedures that may be use
 
 ### Avoiding unnecessary duplicate versions
 
-yarn’s dependency resolution algorithm often results in multiple versions of the same package being installed, even when there is one version that satisfies all dependencies. The `yarn-deduplicate` tool is designed to mitigate this by operating on an existing `yarn.lock` file, merging together duplicate dependencies wherever possible. To run it in Popcode, run this:
+yarn’s dependency resolution algorithm often results in multiple versions of the same package being installed, even when there is one version that satisfies all constraints. The `yarn-deduplicate` tool is designed to mitigate this by operating on an existing `yarn.lock` file, merging together duplicate dependencies wherever possible. To run it in Popcode, run this:
 
 ```sh
 $ yarn deduplicate
