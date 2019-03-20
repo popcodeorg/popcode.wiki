@@ -1,5 +1,40 @@
 This document collects various tips, conventions, and procedures that may be useful to Popcode contributors. In particular, any code review feedback that invokes a general principle should be accompanied by a section in this document (which will be expanded as demanded by that rule).
 
+## Code style
+
+Most code style conventions are enforced by an extensive ESLint configuration, but there are a handful that can't be expressed as ESLint rules.
+
+### Destructuring should reduce repetition without reducing clarity
+
+Destructuring can make code much more readable, but there are plenty of situations in which it has the opposite effect. Generally, use destructuring when it reduces repetition in code, and avoid it when it makes the code less clear.
+
+For example, this code:
+
+```js
+const {current: editor} = editorRef;
+```
+
+can be written much more clearly, and with no added repetition, as:
+
+```js
+const editor = editorRef.current;
+```
+
+On the other hand, this code:
+
+```js
+const type = action.type;
+const payload = action.payload;
+```
+
+can use destructuring to remove repetition of the tokens `type`, `action`, and `payload`:
+
+```js
+const {type, payload} = action;
+```
+
+Destructuring function parameters is nearly always a good idea.
+
 ## Managing dependencies
 
 ### Avoiding unnecessary duplicate versions
