@@ -4,6 +4,38 @@ This document collects various tips, conventions, and procedures that may be use
 
 Most code style conventions are enforced by an extensive ESLint configuration, but there are a handful that can't be expressed as ESLint rules.
 
+### Multiline lists of things
+
+If a list of things (array elements, object entries, function arguments/parameters, etc.) does not fit on a single line, project style is to put each element on its own line, and also put the start and end delimiters on their own line:
+
+```js
+const toppings = [
+  'cheese',
+  'mushrooms',
+  'olives',
+  'green peppers',
+  'roasted red peppers',
+  'sun-dried tomatoes'
+];
+
+const meals = {
+  breakfast: 'Dunkin donuts breakfast sandwich',
+  lunch: 'Falafel sandwich',
+  dinner: 'Burrito',
+};
+
+function findSnack(
+  hungerLevel,
+  dietaryRestrictions,
+  crunchiness,
+  saltiness,
+  sweetness
+) {
+  // implementation left to the reader
+}
+```
+
+
 ### Destructuring should reduce repetition without reducing clarity
 
 Destructuring can make code much more readable, but there are plenty of situations in which it has the opposite effect. Generally, use destructuring when it reduces repetition in code, and avoid it when it makes the code less clear.
