@@ -30,9 +30,9 @@ const dietRegime = {
     'Egg'
   ],
   lunch: [
-    'Whole Wheat Turkey Sandwich`,
-    `Low-fat Greek Yogurt`,
-    `Apple`,
+    'Whole Wheat Turkey Sandwich',
+    'Low-fat Greek Yogurt',
+    'Apple',
   ],
   dinner: 'Salad',
 }
