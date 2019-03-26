@@ -35,7 +35,7 @@ const dietRegime = {
     'Apple',
   ],
   dinner: 'Salad',
-}
+};
 
 function findSnack(
   hungerLevel,
@@ -87,7 +87,7 @@ const credentials = action.payload.credentials;
 can be rewritten as:
 
 ```js
-const {type, payload: {credentials}} = action
+const {type, payload: {credentials}} = action;
 ```
 
 Special note, in this destructuring scenario, `typeof payload === "undefined"`
