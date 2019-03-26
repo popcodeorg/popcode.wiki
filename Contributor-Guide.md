@@ -24,6 +24,19 @@ const meals = {
   dinner: 'Burrito',
 };
 
+const dietRegime = {
+  breakfast: [
+    'Fruit Smoothie',
+    'Egg'
+  ],
+  lunch: [
+    'Whole Wheat Turkey Sandwich`,
+    `Low-fat Greek Yogurt`,
+    `Apple`,
+  ],
+  dinner: 'Salad',
+}
+
 function findSnack(
   hungerLevel,
   dietaryRestrictions,
@@ -34,7 +47,6 @@ function findSnack(
   // implementation left to the reader
 }
 ```
-
 
 ### Destructuring should reduce repetition without reducing clarity
 
@@ -64,6 +76,21 @@ can use destructuring to remove repetition of the tokens `type`, `action`, and `
 ```js
 const {type, payload} = action;
 ```
+
+A more complicated destructuring example:
+
+```js
+const type = action.type;
+const credentials = action.payload.credentials;
+```
+
+can be rewritten as:
+
+```js
+const {type, payload: {credentials}} = action
+```
+
+Special note, in this destructuring scenario, `typeof payload === "undefined"`
 
 Destructuring function parameters is nearly always a good idea.
 
