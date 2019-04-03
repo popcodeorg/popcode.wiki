@@ -15,7 +15,7 @@ const toppings = [
   'olives',
   'green peppers',
   'roasted red peppers',
-  'sun-dried tomatoes'
+  'sun-dried tomatoes',
 ];
 
 const meals = {
@@ -27,7 +27,7 @@ const meals = {
 const dietRegime = {
   breakfast: [
     'Fruit Smoothie',
-    'Egg'
+    'Egg',
   ],
   lunch: [
     'Whole Wheat Turkey Sandwich',
@@ -42,7 +42,7 @@ function findSnack(
   dietaryRestrictions,
   crunchiness,
   saltiness,
-  sweetness
+  sweetness,
 ) {
   // implementation left to the reader
 }
