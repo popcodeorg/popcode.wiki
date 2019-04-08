@@ -127,3 +127,11 @@ $ yarn deduplicate
 $ git add yarn.lock
 $ git rebase --continue
 ```
+
+## Deprecations
+
+Certain patterns in our code are deprecated, meaning that they should not be used in new modules, and they will eventually be refactored to use the currently preferred pattern in all existing cases. Specifically, look out for:
+
+### Reducers with `switch`
+
+Writing reducers using a `switch` statement is deprecated, although most reducers currently are written this way. Prefer [`handleActions`](https://redux-actions.js.org/api/handleaction#handleactions) as demonstrated in the [`resizableFlex` reducer](https://github.com/popcodeorg/popcode/blob/master/src/reducers/resizableFlex.js).
