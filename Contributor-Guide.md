@@ -135,3 +135,15 @@ Certain patterns in our code are deprecated, meaning that they should not be use
 ### Reducers with `switch`
 
 Writing reducers using a `switch` statement is deprecated, although most reducers currently are written this way. For new reducers, prefer [`handleActions`](https://redux-actions.js.org/api/handleaction#handleactions) as demonstrated in the [`resizableFlex` reducer](https://github.com/popcodeorg/popcode/blob/master/src/reducers/resizableFlex.js).
+
+### Sagas
+
+Our use of `redux-saga` has been deprecated in favor of [`redux-logic`](https://github.com/jeffbski/redux-logic#redux-logic), which provides analogous functionality to sagas but allows us to write asynchronous code using standard `async`/`await` structures. New asynchronous/side-effect/business logic code should be written in a logic, not a saga.
+
+Logics live in [`src/logic`](https://github.com/popcodeorg/popcode/tree/master/src/logic) and each logic should be its own module.
+
+### Tape/Karma tests
+
+Our tape/karma test suite is deprecated in favor of Jest unit tests. Jest tests can be found in `__test__` directories throughout the codebase.
+
+Both the deprecated tape/karma suite and the Jest suite are run as part of the CI build. It’s fine to modify existing tape tests to reflect changes in existing functionality, but new tests should be written in Jest.
