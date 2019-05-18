@@ -128,6 +128,27 @@ $ git add yarn.lock
 $ git rebase --continue
 ```
 
+## Testing
+
+All new tests should be written using [Jest](https://jestjs.io/). We are actively porting old Tape/Karma tests to Jest (see **Deprecations** below).
+
+### Unit testing
+
+Jest is designed for unit testing, which is to say testing the behavior of a single unit of code (typically a function or class). Mocking external dependencies of the code under test is encouraged.
+
+Ideally, our test strategy would also include an integration test suite that runs in the browser, using something like [Selenium](https://www.seleniumhq.org/). At this time there are no concrete plans to build an integration test suite, although efforts toward that goal are certainly welcome.
+
+### Test data
+
+Tests often need input data that has a specific shape, mimicking the data structures produced by parts of the code other than that under test. For instance, a reducer might expect a Firebase user object in the payload of an action; clearly, when testing the reducer, that object must be produced some other way than making an actual network call using the Firebase SDK.
+
+It’s important to avoid simply hand-coding object literals into our tests to solve this problem; this causes the knowledge of the data shape to leak all over the test suite, making it quite cumbersome to update the tests to account for changes in the behavior of the real code that generates the data in question. Secondarily, it makes tests difficult to read, since so much space is given over to large object literals.
+
+There are a couple of preferred solutions to the problem, depending on the situation:
+
+* If it is possible to generate test data using our own application code, this is preferred. For instance, in order to generate a test Redux state for a logic test, we can just invoke one or more actions on the root reducer to generate the state we have in mind.
+* For data that normally comes from external libraries, we create [factories](https://github.com/popcodeorg/popcode/tree/master/__factories__), which centralize knowledge about how to create test objects with the right structure, containing sensible sentinel values, but also easily overridden in tests when a specific property value is needed.
+
 ## Deprecations
 
 Certain patterns in our code are deprecated, meaning that they should not be used in new modules, and they will eventually be refactored to use the currently preferred pattern in all existing cases. Specifically, look out for:
