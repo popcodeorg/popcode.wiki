@@ -134,7 +134,7 @@ Certain patterns in our code are deprecated, meaning that they should not be use
 
 ### Reducers with `switch`
 
-Writing reducers using a `switch` statement is deprecated, although most reducers currently are written this way. For new reducers, prefer [`handleActions`](https://redux-actions.js.org/api/handleaction#handleactions) as demonstrated in the [`resizableFlex` reducer](https://github.com/popcodeorg/popcode/blob/master/src/reducers/resizableFlex.js).
+Writing reducers using a `switch` statement is deprecated, although most reducers currently are written this way. For new reducers, prefer [`handleActions`](https://redux-actions.js.org/api/handleaction#handleactions) as demonstrated in the [`console` reducer](https://github.com/popcodeorg/popcode/blob/master/src/reducers/console.js).
 
 ### Sagas
 
