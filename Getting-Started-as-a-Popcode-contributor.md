@@ -1,6 +1,6 @@
-# Getting set up
+## Getting set up
 
-## Checking out the code
+### Checking out the code
 
 Popcode uses Git and GitHub for source control and code collaboration. To contribute to Popcode, you’ll need your own copy of Popcode’s codebase, in two places: on GitHub, and on your computer.
 
@@ -16,9 +16,12 @@ Popcode uses Git and GitHub for source control and code collaboration. To contri
 
   Be sure to replace `YOURUSERNAME` on the last line with your GitHub username.
 
-## Bootstrapping your development environment
+### Bootstrapping your development environment
 
-# Your first contribution
+TK
+
+## Your first contribution
 
 Contributions to Popcode are submitted, revised, and approved using [GitHub pull requests](https://help.github.com/en/articles/about-pull-requests). If you are already familiar with using pull requests for code collaboration, you can safely skim this section.
 
+TK
