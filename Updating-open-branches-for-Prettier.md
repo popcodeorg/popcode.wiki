@@ -33,3 +33,5 @@ $ git add --all
 $ git commit --amend --no-edit
 $ git rebase --continue
 ```
+
+**If you run into a problem you are having trouble resolving, just run `git rebase --abort` and Slack me.**
