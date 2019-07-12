@@ -14,7 +14,7 @@ Manually resolve any conflicts that come up in this process.
 Then, for the second step, we will rebase on top of the commit that makes all the formatting changes, but any conflicts will be automatically resolved in favor of the code in your branch. We will set up the rebase to then run the auto-formatter over the resulting code; this guarantees that the final outcome is code that fits the new formatting configuration.
 
 ```sh
-$ git rebase --strategy-option=theirs --exec='yarn install && yarn run fixlint && yarn run lint.eslint && git add --all && git comment --amend --no-edit' prettier
+$ git rebase --strategy-option=theirs --exec='yarn install && yarn run fixlint && yarn run lint.eslint && git add --all && git commit --amend --no-edit' prettier
 ```
 
 Ideally, this will run through every commit in your branch, adding formatting as it goes, and complete cleanly.
