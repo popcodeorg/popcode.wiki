@@ -1,5 +1,9 @@
 This page serves as a guide for first-time Popcode contributors, especially those who are first-time contributors to any open source project. We’ll cover the whole lifecycle of contribution, from checking out the code; to setting up your development environment; to hacking on your first project; to opening your first pull request.
 
+### Getting help
+
+Before we dive in, remember that if you get stuck at any point, you can jump into the `#dev` channel on the [Popcode Slack team](https://slack.popcode.org); all questions are welcome!
+
 ## Setting up
 
 Our first task is to have a working development environment on your laptop.
@@ -94,3 +98,39 @@ One last important piece of the stack is [redux-logic](https://github.com/jeffbs
 As you work on your project, you’ll probably find it easiest to check your work by testing it out on your local development instance, which is just fine! But Popcode also has an automated test suite, and we try to make sure certain parts of the codebase are fully tested. In particular, if you are adding or changing reducers, logics, or validations, you should make sure to write unit tests covering your changes. Popcode uses [Jest](https://jestjs.io/) for unit testing, and you’ll find tests in various `__tests__` directories, colocated with the modules the tests are written for.
 
 *Note: Popcode is also currently in the process of migrating to Jest from a suite based on Tape and Karma; the majority of existing tests are in the legacy suite. This is why the test task starts up two separate watch processes. Tape/Karma tests can be found in the `test/unit` directory, and it’s fine to make modest modifications to them to cover changes in existing behavior; but all new tests should be written using Jest.*
+
+## Contributing your work
+
+Once you’ve got your new code working the way you want, it’s time to get it into the official Popcode code base.
+
+### Preparing to submit
+
+If you haven’t yet, commit your changes to your local repository; the fastest way to do this is to run the `Git: Commit All` command. Write a brief, descriptive commit message when prompted.
+
+Next, you’ll want to ensure that your changes don’t have conflicts with the current state of the Popcode code base—including any updates that were made while you were working on your project. To do this, use the `Git: Pull From…` command again, choosing `upstream` and `upstream/master`. If there are any conflicts, you can resolve them using [VS Code’s built in tools](https://code.visualstudio.com/docs/editor/versioncontrol#_merge-conflicts).
+
+If you had any merge conflicts, it’s a good idea to manually test your changes using your local Popcode instance one last time, to make sure that the conflict resolution didn’t introduce any bugs.
+
+Finally, run the **task** `Popcode: Run All Tests and Checks`. This will run the same Jest and Karma tests that you have been running in watch mode, but will additionally perform a few other checks that are run during continuous integration. This will give you early warning of any problems that otherwise wouldn’t pop up until CI completed on your pull request.
+
+### Creating a pull request
+
+Now it’s time to create a **pull request**, which makes your changes available to the Popcode maintainers, giving them the ability to review them, give feedback, and ultimately merge them into the official codebase.
+
+To create a pull request, run the `GitHub Pull Requests: Create Draft Pull Request` command. When prompted for the remote, be sure to choose `popcodeorg:popcode`, and for the target branch keep the default of `master`. At the next prompt, the remote to publish your branch to, choose the option corresponding to your fork of Popcode. For the last prompt, for the name of the upstream branch, you can keep the default, which should be the name of the branch you’ve been working on locally.
+
+This will open a pull request tab in your editor. Where you see the _No description provided_ placeholder, click the pencil icon in the top-right corner to enter edit mode, and write a description of your changes. This description should include a high-level summary of the new feature/enhancement/bugfix; why this change was worth making (if it’s not obvious); and a discussion of any noteworthy technical decisions that went into your implementation. If your pull request is directly addressing an issue, then on the last line of the description, write `Closes #` followed by the issue number; e.g. if you are addressing Issue 1234, write `Closes #1234`.
+
+Update the title, if necessary, to concisely describe the change you’ve made.
+
+Next, click the + next to **Reviewers**, and select `outoftime`; this is Mat, Popcode’s maintainer.
+
+Finally, click the **Ready for review** button to submit the pull request for review.
+
+### Finishing your pull request
+
+Opening your pull request will automatically kick off the continuous integration process, which runs a comprehensive set of tests and checks on the code base to catch potential problems. If you ran the `Run All Tests and Checks` command as recommended above, CI should bring no unpleasant surprises.
+
+All pull requests are also reviewed by a human, typically Mat, Popcode’s maintainer. This code review can generate feedback on everything from potential bugs, to structural decisions about the code, to clarity and idiom, to keeping code style consistent. You’ll get an email from GitHub when your pull request is reviewed; usually this should happen within a day or two.
+
+After one or more rounds of feedback, your pull request will be approved, and typically will be immediately merged into Popcode’s official codebase. Merging the pull request automatically kicks off a release process; your code should be live about 20 minutes later!
